@@ -1,45 +1,17 @@
 
 import streamlit as st
-import joblib
 
-from pathlib import Path
-from ash.trainer import train_ash
-from ash.responses import generate_response
+from ash.ai_engine import get_ai_response
 
 # ==========================================
 # ASH CONFIGURATION
 # ==========================================
-
-ROOT = Path(__file__).resolve().parent
-MODEL_FILE = ROOT / "models" / "ash_brain.joblib"
 
 st.set_page_config(
     page_title="ASH | AI System",
     page_icon="◈",
     layout="wide"
 )
-
-# ==========================================
-# LOAD ASH INTELLIGENCE
-# ==========================================
-
-@st.cache_resource
-def load_ash_model():
-
-    if not MODEL_FILE.exists():
-        train_ash()
-
-    return joblib.load(MODEL_FILE)
-
-
-try:
-    model = load_ash_model()
-    model_status = True
-
-except Exception as error:
-    model = None
-    model_status = False
-    st.error(f"ASH model error: {error}")
 
 # ==========================================
 # SESSION MEMORY
@@ -75,38 +47,34 @@ h1, h2, h3 {
 # ==========================================
 
 with st.sidebar:
-
     st.title("◈ ASH")
     st.caption("INDEPENDENT AI RESEARCH SYSTEM")
 
     st.divider()
 
     st.markdown("### SYSTEM STATUS")
-
-    if model_status:
-        st.success("AI ENGINE: ONLINE")
-        st.success("MODEL: TRAINED")
-    else:
-        st.error("AI ENGINE: OFFLINE")
+    st.success("INTERFACE: ONLINE")
+    st.info("AI ENGINE: API INTEGRATION")
+    st.warning("VOICE: NOT CONNECTED")
+    st.warning("VISION: NOT CONNECTED")
 
     st.divider()
 
     st.markdown("### SYSTEM INFORMATION")
-    st.write("Version: 0.2.0")
+    st.write("Version: 0.3.0")
     st.write("Language: Python")
-    st.write("Framework: Streamlit")
-    st.write("Model: TF-IDF + Logistic Regression")
+    st.write("AI: OpenAI API")
 
 # ==========================================
 # MAIN DASHBOARD
 # ==========================================
 
-st.title("ASH ◈")
-st.subheader("Artificial Intelligence Research Interface")
+st.title("◈ ASH")
+st.subheader("Artificial Intelligence Research System")
 
 st.write(
-    "Welcome to ASH. Its first machine-learning "
-    "model is now connected to the conversation terminal."
+    "Welcome to ASH. Your experimental AI assistant "
+    "is being connected to an external language model."
 )
 
 st.divider()
@@ -115,7 +83,6 @@ st.markdown("### ◈ CONVERSATION TERMINAL")
 
 # Display conversation history
 for message in st.session_state.messages:
-
     with st.chat_message(message["role"]):
         st.write(message["content"])
 
@@ -132,16 +99,22 @@ if user_input:
     with st.chat_message("user"):
         st.write(user_input)
 
-    if model_status:
-        intent = model.predict([user_input])[0]
-        response = generate_response(intent)
-    else:
-        response = (
-            "My machine-learning engine is currently offline."
-        )
-
     with st.chat_message("assistant"):
-        st.write(response)
+
+        with st.spinner("ASH is processing..."):
+
+            try:
+                response = get_ai_response(
+                    st.session_state.messages
+                )
+
+            except Exception:
+                response = (
+                    "ASH encountered a connection error. "
+                    "Please check the API configuration."
+                )
+
+            st.write(response)
 
     st.session_state.messages.append({
         "role": "assistant",
@@ -150,4 +123,4 @@ if user_input:
 
 st.divider()
 
-st.caption("ASH AI SYSTEM | EXPERIMENTAL BUILD 0.2.0")
+st.caption("ASH AI SYSTEM | EXPERIMENTAL BUILD 0.3.0")
