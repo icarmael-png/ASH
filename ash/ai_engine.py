@@ -3,17 +3,40 @@ import streamlit as st
 from openai import OpenAI
 
 
+def offline_response(message):
+
+    text = message.lower()
+
+    if any(word in text for word in ["hello", "hi", "hey"]):
+        return "Hello! I'm ASH. How can I help you?"
+
+    if "what can you do" in text or "who are you" in text:
+        return (
+            "I'm ASH, an experimental AI assistant. "
+            "I'm designed to grow with new AI features."
+        )
+
+    if any(word in text for word in ["help", "assist"]):
+        return "I'm ready to help. Tell me what you need."
+
+    if any(word in text for word in ["thanks", "thank you"]):
+        return "You're welcome! I'm glad I could help."
+
+    if any(word in text for word in ["bye", "goodbye"]):
+        return "Goodbye! I'll be here when you need assistance."
+
+    return (
+        "I received your message, but my offline "
+        "intelligence is still developing."
+    )
+
+
 def get_ai_response(messages):
 
     try:
         api_key = st.secrets["OPENAI_API_KEY"]
     except Exception:
-        latest_message = messages[-1]["content"]
-
-        return (
-            "Hello! I'm ASH. My offline mode is active. "
-            "I received your message: " + latest_message
-        )
+        return offline_response(messages[-1]["content"])
 
     client = OpenAI(api_key=api_key)
 
