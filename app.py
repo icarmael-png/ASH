@@ -8,9 +8,10 @@ from ash.ai_engine import get_ai_response
 # ==========================================
 
 st.set_page_config(
-    page_title="ASH | AI System",
+    page_title="ASH | Your Helper",
     page_icon="◈",
-    layout="wide"
+    layout="wide",
+    initial_sidebar_state="expanded"
 )
 
 # ==========================================
@@ -47,46 +48,64 @@ h1, h2, h3 {
 # ==========================================
 
 with st.sidebar:
+
     st.title("◈ ASH")
-    st.caption("INDEPENDENT AI RESEARCH SYSTEM")
+
+    st.caption("YOUR HELPER")
 
     st.divider()
 
     st.markdown("### SYSTEM STATUS")
+
     st.success("INTERFACE: ONLINE")
-    st.info("AI ENGINE: API INTEGRATION")
+    st.info("RESPONSE ENGINE: CONNECTED")
     st.warning("VOICE: NOT CONNECTED")
     st.warning("VISION: NOT CONNECTED")
 
     st.divider()
 
     st.markdown("### SYSTEM INFORMATION")
-    st.write("Version: 0.3.0")
-    st.write("Language: Python")
-    st.write("AI: OpenAI API")
+
+    st.write("Version: 0.4.1")
+    st.write("Core: Python")
+    st.write("Platform: Streamlit")
+
+    st.divider()
+
+    if st.button("CLEAR CONVERSATION", use_container_width=True):
+        st.session_state.messages = []
+        st.rerun()
 
 # ==========================================
 # MAIN DASHBOARD
 # ==========================================
 
 st.title("◈ ASH")
-st.subheader("Artificial Intelligence Research System")
+
+st.subheader("Your Helper")
 
 st.write(
-    "Welcome to ASH. Your experimental AI assistant "
-    "is being connected to an external language model."
+    "Welcome to ASH. Your helper is ready "
+    "to receive your questions and commands."
 )
 
 st.divider()
 
+# ==========================================
+# CONVERSATION TERMINAL
+# ==========================================
+
 st.markdown("### ◈ CONVERSATION TERMINAL")
 
-# Display conversation history
 for message in st.session_state.messages:
+
     with st.chat_message(message["role"]):
         st.write(message["content"])
 
-# Receive user input
+# ==========================================
+# USER INPUT
+# ==========================================
+
 user_input = st.chat_input("Send a message to ASH...")
 
 if user_input:
@@ -111,7 +130,7 @@ if user_input:
             except Exception:
                 response = (
                     "ASH encountered a connection error. "
-                    "Please check the API configuration."
+                    "Please try again."
                 )
 
             st.write(response)
@@ -121,6 +140,10 @@ if user_input:
         "content": response
     })
 
+# ==========================================
+# FOOTER
+# ==========================================
+
 st.divider()
 
-st.caption("ASH AI SYSTEM | EXPERIMENTAL BUILD 0.3.0")
+st.caption("ASH SYSTEM | YOUR HELPER | BUILD 0.4.1")
