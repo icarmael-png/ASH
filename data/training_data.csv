@@ -1,0 +1,27 @@
+
+text,intent
+Hello,greeting
+Hi there,greeting
+Good morning,greeting
+Hey ASH,greeting
+How are you,greeting
+Hello there,greeting
+Thank you,gratitude
+Thanks a lot,gratitude
+I appreciate your help,gratitude
+That was helpful,gratitude
+Thanks ASH,gratitude
+What can you do,capabilities
+What are your features,capabilities
+Tell me about yourself,capabilities
+What is your purpose,capabilities
+What can you help with,capabilities
+Help me,help
+I need assistance,help
+Can you explain this,help
+I have a question,help
+Can you help me,help
+Goodbye,farewell
+See you later,farewell
+Talk to you soon,farewell
+Bye ASH,farewell
