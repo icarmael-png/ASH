@@ -1,11 +1,29 @@
 
+import re
 import streamlit as st
 from openai import OpenAI
+
+from ash.math_engine import calculate_math
 
 
 def offline_response(message):
 
-    text = message.lower()
+    text = message.lower().strip()
+
+    # Detect mathematical expressions
+    expression = re.sub(
+        r"^(what is|calculate|compute|solve)\s+",
+        "",
+        text
+    )
+
+    expression = expression.replace("×", "*")
+    expression = expression.replace("÷", "/")
+
+    if re.fullmatch(r"[0-9a-zA-Z_+\-*/().,%\s]+", expression):
+        if re.search(r"\d", expression):
+            if any(symbol in expression for symbol in "+-*/%"):
+                return calculate_math(expression)
 
     if any(word in text for word in ["hello", "hi", "hey"]):
         return "Hello! I'm ASH. How can I help you?"
