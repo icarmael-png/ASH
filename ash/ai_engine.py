@@ -1,4 +1,5 @@
 
+import math
 import re
 import streamlit as st
 from openai import OpenAI
@@ -6,7 +7,18 @@ from openai import OpenAI
 from ash.math_engine import calculate_math
 
 
-def offline_response(message):
+def     # Detect square root questions
+    root_match = re.search(
+        r"(?:square root of|root square by|sqrt)\s*\(?\s*(\d+(?:\.\d+)?)\s*\)?",
+        text
+    )
+
+    if root_match:
+        number = float(root_match.group(1))
+
+        answer = math.sqrt(number)
+
+        return f"The square root of {number:g} is approximately {answer:.6f}."
 
     text = message.lower().strip()
 
