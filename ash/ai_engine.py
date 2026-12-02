@@ -1,13 +1,17 @@
 
-import math
 import re
+import math
 import streamlit as st
 from openai import OpenAI
 
 from ash.math_engine import calculate_math
 
 
-def     # Detect square root questions
+def offline_response(message):
+
+    text = message.lower().strip()
+
+    # Square root detection
     root_match = re.search(
         r"(?:square root of|root square by|sqrt)\s*\(?\s*(\d+(?:\.\d+)?)\s*\)?",
         text
@@ -16,19 +20,24 @@ def     # Detect square root questions
     if root_match:
         number = float(root_match.group(1))
 
+        if number < 0:
+            return "I cannot calculate a real square root of a negative number."
+
         answer = math.sqrt(number)
 
-        return f"The square root of {number:g} is approximately {answer:.6f}."
+        return (
+            f"The square root of {number:g} "
+            f"is approximately {answer:.6f}."
+        )
 
-    text = message.lower().strip()
-
-    # Detect mathematical expressions
+    # Basic calculator detection
     expression = re.sub(
         r"^(what is|calculate|compute|solve)\s+",
         "",
         text
     )
 
+    expression = expression.rstrip("?.!")
     expression = expression.replace("×", "*")
     expression = expression.replace("÷", "/")
 
@@ -37,6 +46,7 @@ def     # Detect square root questions
             if any(symbol in expression for symbol in "+-*/%"):
                 return calculate_math(expression)
 
+    # Basic conversation
     if any(word in text for word in ["hello", "hi", "hey"]):
         return "Hello! I'm ASH. How can I help you?"
 
